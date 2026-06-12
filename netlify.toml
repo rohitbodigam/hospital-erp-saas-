@@ -1,0 +1,16 @@
+[build]
+  base = "frontend"
+  command = "cd ../backend && npm install && npx prisma generate && cd ../frontend && npm install && npm run build"
+  publish = ".next"
+
+[functions]
+  directory = "../backend/src/functions"
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
